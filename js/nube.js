@@ -162,8 +162,7 @@ export async function iniciarAbogado(acceso, user) {
   detener();
   usarNube(persistirAbogado);
   const estadoRef = F.doc(fs, 'despacho', 'estado');
-  const est = await F.getDoc(estadoRef);
-  const asuntos = await F.getDocs(F.collection(fs, 'asuntos'));
+  const [est, asuntos] = await Promise.all([F.getDoc(estadoRef), F.getDocs(F.collection(fs, 'asuntos'))]);
   let base;
   if (est.exists()) {
     base = JSON.parse(est.data().json);

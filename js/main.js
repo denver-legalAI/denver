@@ -16,6 +16,7 @@ import { gEntrar, gSesion, gPermiso, gConScopes, gSalir, gDesconectar, gUsuarioA
 import { monitorearDrive, exportarControlSheets } from './agenda.js';
 import { nubeActiva, observarSesion, entrarConGoogle, entrarConUsuario, salir, iniciarAbogado, iniciarCliente, errorNube, cambiarContrasena, usuarioActual, esCuentaUsuario, usuarioDeCorreo, leerAjustesNube, guardarAjustesNube } from './nube.js';
 import { renderAccesos } from './views/accesos.js';
+import { emo } from './emojis.js';
 import { enNube, setDB } from './store.js';
 
 const G_ICON = `<svg class="g-logo" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>`;
@@ -49,7 +50,7 @@ export function render() {
   const s = session.get();
   const [, ruta = '', ...params] = (location.hash || '#/').split('/');
   queueMicrotask(syncSwift);
-  if (nubeActiva() && cargandoNube) { root.innerHTML = `<div class="login"><section class="login-panel" style="flex:1"><div class="login-card" style="text-align:center">${logoSVG(72)}<h2 style="margin:14px 0 6px;font-weight:800">DENVER</h2><p class="muted">${esc(cargandoNube)}</p><span class="spin"></span></div></section></div>`; return; }
+  if (nubeActiva() && cargandoNube) { root.innerHTML = `<div class="boot-screen" role="status" aria-live="polite"><div class="boot-logo">${logoSVG(84)}</div><b>DENVER</b><small>Legal AI</small><p>${esc(cargandoNube)}</p><span class="boot-bar"><i></i></span></div>`; return; }
   if (!s) { root.innerHTML = loginView(); return; }
 
   if (s.rol === 'cliente') {
@@ -81,19 +82,19 @@ export function render() {
     <aside class="sidebar">
       ${marca(esc(db.despacho.nombre), '#/dashboard')}
       <nav class="nav">
-        <a href="#/dashboard" class="${activo('dashboard')}"><span class="ico">◧</span>Dashboard</a>
-        <a href="#/asuntos" class="${activo('asuntos')}"><span class="ico">▤</span>Asuntos ${sinLeer ? `<span class="pill">${sinLeer}</span>` : ''}</a>
-        <a href="#/nuevo" class="${activo('nuevo')}"><span class="ico">＋</span>Recepción de asunto</a>
+        <a href="#/dashboard" class="${activo('dashboard')}"><span class="ico">${emo('inicio')}</span>Dashboard</a>
+        <a href="#/asuntos" class="${activo('asuntos')}"><span class="ico">${emo('asuntos')}</span>Asuntos ${sinLeer ? `<span class="pill">${sinLeer}</span>` : ''}</a>
+        <a href="#/nuevo" class="${activo('nuevo')}"><span class="ico">${emo('nuevo')}</span>Recepción de asunto</a>
         <div class="nav-label">Herramientas</div>
-        <a href="#/expedientes" class="${activo('expedientes')}"><span class="ico">▦</span>Expedientes</a>
-        <a href="#/clientes" class="${activo('clientes')}"><span class="ico">☺</span>Clientes</a>
-        <a href="#/cotizaciones" class="${activo('cotizaciones')}"><span class="ico">$</span>Cotizaciones ${db.cotizaciones.filter((c) => c.estado === 'enviada').length ? `<span class="pill">${db.cotizaciones.filter((c) => c.estado === 'enviada').length}</span>` : ''}</a>
-        <a href="#/terminos" class="${activo('terminos')}"><span class="ico">⏱</span>Términos ${urg ? `<span class="pill">${urg}</span>` : ''}</a>
-        <a href="#/investigacion" class="${activo('investigacion')}"><span class="ico">⚖</span>Investigación jurídica</a>
-        <a href="#/agenda" class="${activo('agenda')}"><span class="ico">📅</span>Agenda y reuniones</a>
-        ${nubeActiva() ? `<div class="nav-label">Despacho</div><a href="#/accesos" class="${activo('accesos')}"><span class="ico">🔑</span>Usuarios y accesos</a>` : ''}
+        <a href="#/expedientes" class="${activo('expedientes')}"><span class="ico">${emo('expedientes')}</span>Expedientes</a>
+        <a href="#/clientes" class="${activo('clientes')}"><span class="ico">${emo('clientes')}</span>Clientes</a>
+        <a href="#/cotizaciones" class="${activo('cotizaciones')}"><span class="ico">${emo('cotizacion')}</span>Cotizaciones ${db.cotizaciones.filter((c) => c.estado === 'enviada').length ? `<span class="pill">${db.cotizaciones.filter((c) => c.estado === 'enviada').length}</span>` : ''}</a>
+        <a href="#/terminos" class="${activo('terminos')}"><span class="ico">${emo('termino')}</span>Términos ${urg ? `<span class="pill">${urg}</span>` : ''}</a>
+        <a href="#/investigacion" class="${activo('investigacion')}"><span class="ico">${emo('balanza')}</span>Investigación jurídica</a>
+        <a href="#/agenda" class="${activo('agenda')}"><span class="ico">${emo('agenda')}</span>Agenda y reuniones</a>
+        ${nubeActiva() ? `<div class="nav-label">Despacho</div><a href="#/accesos" class="${activo('accesos')}"><span class="ico">${emo('llave')}</span>Usuarios y accesos</a>` : ''}
         <div class="nav-label">Google Workspace</div>
-        ${gConScopes() ? `<a href="#" data-act="g-sheets"><span class="ico">▦</span>Control en Sheets</a><a href="#" data-act="g-drive-sync"><span class="ico">⟳</span>Revisar Drive</a>${db.google?.raizLink ? `<a href="${db.google.raizLink}" target="_blank" rel="noopener"><span class="ico">📁</span>Abrir Drive del despacho</a>` : ''}`
+        ${gConScopes() ? `<a href="#" data-act="g-sheets"><span class="ico">${emo('sheets')}</span>Control en Sheets</a><a href="#" data-act="g-drive-sync"><span class="ico">${emo('drive')}</span>Revisar Drive</a>${db.google?.raizLink ? `<a href="${db.google.raizLink}" target="_blank" rel="noopener"><span class="ico">${emo('carpeta')}</span>Abrir Drive del despacho</a>` : ''}`
           : `<a href="#" data-act="g-conectar" class="g-conectar"><span class="ico">${G_ICON}</span><span>Conectar Google<small>Un clic · solo se pide una vez</small></span></a>`}
       </nav>
       <div class="side-foot">
@@ -374,9 +375,9 @@ if (nubeActiva()) {
         session.set({ rol: 'cliente', asuntoId: acc.asuntoId, nombre: acc.nombre || r.user.displayName || usuarioDeCorreo(correo), correo });
         cargandoNube = ''; location.hash = '#/portal';
       } else {
-        const aj = await leerAjustesNube().catch(() => null);
+        // Ajustes y expedientes se piden a la vez (antes iban uno tras otro).
+        const [aj] = await Promise.all([leerAjustesNube().catch(() => null), iniciarAbogado(acc, r.user)]);
         if (aj) { const s = getSettings(); setSettings({ apiKey: s.apiKey || aj.apiKey || '', model: aj.model || s.model, googleClientId: s.googleClientId || aj.googleClientId || '', zoomUrl: s.zoomUrl || aj.zoomUrl || '' }); }
-        await iniciarAbogado(acc, r.user);
         const ab = db.abogados.find((x) => x.id === acc.abogadoId);
         session.set({ rol: 'abogado', abogadoId: acc.abogadoId, nombre: ab?.nombre || acc.nombre, correo });
         cargandoNube = ''; if (!location.hash || location.hash === '#/' || location.hash === '#/portal') location.hash = '#/dashboard';

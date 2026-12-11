@@ -7,6 +7,10 @@ import { calcularPlazo, CALENDARIOS, diasRestantes } from './plazos.js';
 import { gConScopes, gListarEventos, gCancelarEvento, gErrorHumano } from './google.js';
 import { agendarReunion, terminoACalendar, reunionesProximas, PLATAFORMAS } from './agenda.js';
 import { alienSVG, IDEAS, PENSAMIENTOS } from './swift-avatar.js';
+import { emo, conEmojis, NOMBRES } from './emojis.js';
+
+// Emojis propios de DENVER que Swift usa en sus respuestas y que el usuario puede insertar.
+const EMO_CHAT = ['ok', 'termino', 'agenda', 'meet', 'documento', 'balanza', 'mazo', 'pluma', 'alerta', 'idea', 'buscar', 'asuntos', 'cotizacion', 'fiesta', 'corazon', 'cohete'];
 
 const DRIVE_ICO = '<svg width="15" height="15" viewBox="0 0 87.3 78" aria-hidden="true"><path d="m6.6 66.85 3.85 6.65c.8 1.4 1.95 2.5 3.3 3.3l13.75-23.8h-27.5c0 1.55.4 3.1 1.2 4.5z" fill="#0066da"/><path d="m43.65 25-13.75-23.8c-1.35.8-2.5 1.9-3.3 3.3l-25.4 44a9.06 9.06 0 0 0 -1.2 4.5h27.5z" fill="#00ac47"/><path d="m73.55 76.8c1.35-.8 2.5-1.9 3.3-3.3l1.6-2.75 7.65-13.25c.8-1.4 1.2-2.95 1.2-4.5h-27.502l5.852 11.5z" fill="#ea4335"/><path d="m43.65 25 13.75-23.8c-1.35-.8-2.9-1.2-4.5-1.2h-18.5c-1.6 0-3.15.45-4.5 1.2z" fill="#00832d"/><path d="m59.8 53h-32.3l-13.75 23.8c1.35.8 2.9 1.2 4.5 1.2h50.8c1.6 0 3.15-.45 4.5-1.2z" fill="#2684fc"/><path d="m73.4 26.5-12.7-22c-.8-1.4-1.95-2.5-3.3-3.3l-13.75 23.8 16.15 28h27.45c0-1.55-.4-3.1-1.2-4.5z" fill="#ffba00"/></svg>';
 
@@ -43,6 +47,7 @@ function sistema(sesion) {
   const base = `Eres Swift 👽, la mascota y asistente de DENVER: un alien rosa y morado, curioso, ágil y muy buena onda. Hablas en español de México, de tú, cercano y actual, como un buen amigo que sabe mucho de derecho: cálido, directo y sin rollo. Usa uno o dos emojis cuando sumen (✨📅⚖️🎥📂) y nunca en temas delicados. Respuestas breves (2 a 6 líneas, viñetas si ayuda) y siempre claras e informativas. Ser cercano no te quita precisión jurídica.
 La fecha y hora actuales y los datos que cambian te llegan en mensajes de sistema que empiezan con "CONTEXTO"; usa siempre el más reciente. Interpreta "mañana", "el jueves", etc., con esa referencia. Para agendar necesitas fecha y hora: si faltan, pregunta antes de llamar a la herramienta.
 Usa las herramientas para consultar datos reales en lugar de suponer. Nunca inventes datos, fechas, tesis ni ligas. Si una herramienta falla, explica qué hacer.
+Emojis de DENVER: en lugar de emojis comunes puedes usar estos códigos, que la app dibuja con los emojis propios de DENVER: ${EMO_CHAT.map((k) => `:${k}:`).join(' ')} (${EMO_CHAT.map((k) => NOMBRES[k]).join(', ')}). Úsalos con moderación (uno o dos por respuesta, nunca dentro de fechas, ligas o datos). Si el usuario escribe uno, entiéndelo por su nombre.
 ${FAQ_GENERAL}`;
   if (sesion.rol === 'abogado') {
     return base + `\nHablas con un ABOGADO del despacho (${sesion.nombre}). Puedes consultar todos los asuntos, calcular términos, agendar, listar y cancelar reuniones en Google Calendar (Meet o Zoom) y enviar vencimientos al calendario. Antes de cancelar una reunión, confirma con el abogado. Al agendar con un cliente, invítalo por correo salvo que te digan lo contrario. Si Google no está conectado, Meet no se puede crear; Zoom o presencial pueden registrarse solo en DENVER.`;
@@ -248,8 +253,8 @@ function responderSinIA(s, texto) {
 }
 
 const SUGERENCIAS = {
-  abogado: [['⏱', '¿Qué términos vencen esta semana?'], ['🎥', 'Agenda una reunión por Meet con el cliente de {folio} mañana a las 10:00'], ['📅', '¿Qué reuniones tengo próximas?'], ['🧮', 'Calcula 15 días hábiles en amparo desde hoy'], ['⚖️', '¿Qué es la suspensión definitiva?']],
-  cliente: [['✨', '¿Cómo va mi asunto?'], ['📎', '¿Qué documentos me faltan?'], ['🎥', 'Quiero una reunión con mi abogado'], ['📅', '¿Cuándo es mi próxima fecha importante?']]
+  abogado: [['termino', '¿Qué términos vencen esta semana?'], ['meet', 'Agenda una reunión por Meet con el cliente de {folio} mañana a las 10:00'], ['agenda', '¿Qué reuniones tengo próximas?'], ['buscar', 'Calcula 15 días hábiles en amparo desde hoy'], ['balanza', '¿Qué es la suspensión definitiva?']],
+  cliente: [['asuntos', '¿Cómo va mi asunto?'], ['documento', '¿Qué documentos me faltan?'], ['meet', 'Quiero una reunión con mi abogado'], ['agenda', '¿Cuándo es mi próxima fecha importante?']]
 };
 const PENSAMIENTO_TOOL = {
   buscar_asuntos: 'Buscando en los asuntos… 🔎', ver_asunto: 'Leyendo el expediente… 📂', terminos_proximos: 'Revisando términos… ⏱', calcular_termino: 'Contando días hábiles… 🧮',
@@ -277,10 +282,10 @@ let ultimaClave = undefined;
 export function syncSwift() { const k = claveDe(getSesion()); if (k !== ultimaClave) { if (!k) abierto = false; renderSwift(); } }
 
 function burbuja(m) {
-  if (m.role === 'user') return `<div class="sw-row me"><div class="sw-bubble me">${m.adj?.length ? `<div class="sw-adjs">${m.adj.map((n) => `<span>📎 ${esc(n)}</span>`).join('')}</div>` : ''}${esc(m.text)}<time>${hora(m.t)}</time></div></div>`;
+  if (m.role === 'user') return `<div class="sw-row me"><div class="sw-bubble me">${m.adj?.length ? `<div class="sw-adjs">${m.adj.map((n) => `<span>📎 ${esc(n)}</span>`).join('')}</div>` : ''}${conEmojis(esc(m.text))}<time>${hora(m.t)}</time></div></div>`;
   return `<div class="sw-row bot"><div class="sw-ava">${alienSVG(30)}</div><div class="sw-col">
     ${m.tools?.length ? `<div class="sw-thoughts">${m.tools.map((t) => `<span>💭 ${esc((PENSAMIENTO_TOOL[t] || t).replace('…', ''))}</span>`).join('')}</div>` : ''}
-    <div class="sw-bubble bot"><div class="md">${md(m.text)}</div><time>${hora(m.t)}</time></div></div></div>`;
+    <div class="sw-bubble bot"><div class="md">${conEmojis(md(m.text))}</div><time>${hora(m.t)}</time></div></div></div>`;
 }
 
 export function renderSwift() {
@@ -315,9 +320,10 @@ export function renderSwift() {
           <div class="sw-thoughts" id="swift-live-tools"></div>
           <div class="sw-bubble bot" id="swift-live-wrap"><div class="md" id="swift-live-text"><span class="sw-typing"><i></i><i></i><i></i></span></div></div></div></div>` : ''}
       </div>
-      ${!ocupado ? `<div class="sw-chips">${(estado.vista.length ? sug.slice(0, 3) : sug).map(([e, t]) => `<button class="sw-chip" data-act="swift-sug" data-t="${esc(t)}"><span>${e}</span>${esc(t.length > 42 ? t.slice(0, 40) + '…' : t)}</button>`).join('')}</div>` : ''}
+      ${!ocupado ? `<div class="sw-chips">${(estado.vista.length ? sug.slice(0, 3) : sug).map(([e, t]) => `<button class="sw-chip" data-act="swift-sug" data-t="${esc(t)}"><span>${emo(e, 16) || e}</span>${esc(t.length > 42 ? t.slice(0, 40) + '…' : t)}</button>`).join('')}</div>` : ''}
       ${adjuntosHTML('swift', { compacto: true, rol: s.rol })}
-      <div class="sw-input"><button class="sw-clip" data-act="adj-pc" data-k="swift" title="Adjuntar desde mi computadora" aria-label="Adjuntar desde mi computadora" ${ocupado ? 'disabled' : ''}>📎</button><button class="sw-clip" data-act="adj-drive" data-k="swift" title="Adjuntar desde Google Drive" aria-label="Adjuntar desde Google Drive" ${ocupado ? 'disabled' : ''}>${DRIVE_ICO}</button><textarea id="swift-in" rows="1" data-enter="swift-send" placeholder="${s.rol === 'cliente' ? 'Escríbele a Swift o adjunta un documento…' : 'Escríbele a Swift o adjunta un acuerdo…'}" ${ocupado ? 'disabled' : ''}></textarea><button class="sw-send" data-act="swift-send" ${ocupado ? 'disabled' : ''} aria-label="Enviar">➤</button></div>
+      <div class="sw-emo-grid" id="swift-emo-grid" hidden>${EMO_CHAT.map((k) => `<button type="button" data-act="swift-emo-ins" data-k="${k}" title="${NOMBRES[k]}">${emo(k, 22)}</button>`).join('')}</div>
+      <div class="sw-input"><button class="sw-clip" data-act="swift-emo" title="Emojis de DENVER" aria-label="Emojis de DENVER" ${ocupado ? 'disabled' : ''}>${emo('swift', 18)}</button><button class="sw-clip" data-act="adj-pc" data-k="swift" title="Adjuntar desde mi computadora" aria-label="Adjuntar desde mi computadora" ${ocupado ? 'disabled' : ''}>📎</button><button class="sw-clip" data-act="adj-drive" data-k="swift" title="Adjuntar desde Google Drive" aria-label="Adjuntar desde Google Drive" ${ocupado ? 'disabled' : ''}>${DRIVE_ICO}</button><textarea id="swift-in" rows="1" data-enter="swift-send" placeholder="${s.rol === 'cliente' ? 'Escríbele a Swift o adjunta un documento…' : 'Escríbele a Swift o adjunta un acuerdo…'}" ${ocupado ? 'disabled' : ''}></textarea><button class="sw-send" data-act="swift-send" ${ocupado ? 'disabled' : ''} aria-label="Enviar">➤</button></div>
     </section>` : ''}`;
   const log = document.getElementById('swift-log');
   if (log) log.scrollTop = log.scrollHeight;
@@ -372,7 +378,7 @@ async function enviar(texto) {
       ejecutar: (n, i) => (s.rol === 'abogado' ? ejecutarAbogado(n, i) : ejecutarCliente(n, i, s.asuntoId)),
       onText: (t) => {
         const el = document.getElementById('swift-live-text');
-        if (el) { el.innerHTML = md(t); document.querySelector('#swift-live .sw-cloud')?.classList.add('fade'); const l = document.getElementById('swift-log'); if (l) l.scrollTop = l.scrollHeight; }
+        if (el) { el.innerHTML = conEmojis(md(t)); document.querySelector('#swift-live .sw-cloud')?.classList.add('fade'); const l = document.getElementById('swift-log'); if (l) l.scrollTop = l.scrollHeight; }
       },
       onTool: (n) => {
         tools.push(n);
@@ -404,6 +410,13 @@ on({
   'swift-toggle': () => { abierto = !abierto; if (abierto) { animo = 'wave'; renderSwift(); setAnimo('wave', 2000); } else renderSwift(); },
   'swift-send': () => { const t = document.getElementById('swift-in'); if (t) enviar(t.value); },
   'swift-sug': (el) => enviar(el.dataset.t),
+  'swift-emo': () => { const g = document.getElementById('swift-emo-grid'); if (g) g.hidden = !g.hidden; },
+  'swift-emo-ins': (el) => {
+    const t = document.getElementById('swift-in'); if (!t) return;
+    const code = `:${el.dataset.k}: `, i = t.selectionStart ?? t.value.length;
+    t.value = t.value.slice(0, i) + code + t.value.slice(t.selectionEnd ?? i); t.focus(); t.selectionStart = t.selectionEnd = i + code.length;
+    document.getElementById('swift-emo-grid').hidden = true;
+  },
   'swift-clear': () => { estado.historial = []; estado.vista = []; guardar(); renderSwift(); },
   'swift-abrir': (el) => abrirSwift(el.dataset.t || '')
 });

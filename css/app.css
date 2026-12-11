@@ -583,3 +583,27 @@ details.doc .doc-body { padding: 16px 18px; }
 .brand-link:hover { transform: translateY(-1px); }
 .brand-link:hover svg { filter: drop-shadow(0 8px 18px rgba(236, 72, 153, .45)); }
 .slogan-firma { position: relative; z-index: 1; margin: -8px 0 18px; font-weight: 800; font-size: 15px; letter-spacing: .04em; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* Pantalla de carga centrada */
+.boot-screen { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; background: radial-gradient(circle at 50% 38%, #faf5ff 0, #fff 55%); z-index: 50; text-align: center; animation: bootIn .25s ease; }
+.boot-screen .boot-logo { animation: bootPulse 1.4s ease-in-out infinite; filter: drop-shadow(0 10px 24px rgba(124, 58, 237, .25)); margin-bottom: 10px; }
+.boot-screen b { font-size: 26px; font-weight: 900; letter-spacing: .04em; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.boot-screen small { font-size: 12px; font-weight: 700; color: var(--muted); letter-spacing: .12em; text-transform: uppercase; }
+.boot-screen p { margin: 14px 0 10px; color: var(--muted); font-size: 14px; }
+.boot-bar { width: 160px; height: 4px; border-radius: 4px; background: #ede9fe; overflow: hidden; }
+.boot-bar i { display: block; width: 40%; height: 100%; border-radius: 4px; background: var(--grad); animation: bootBar 1s ease-in-out infinite; }
+@keyframes bootIn { from { opacity: 0; } }
+@keyframes bootPulse { 50% { transform: scale(1.06); } }
+@keyframes bootBar { from { transform: translateX(-100%); } to { transform: translateX(260%); } }
+
+/* Emojis propios de DENVER */
+.emo { display: inline-block; vertical-align: -0.22em; flex: none; }
+.nav .ico { width: 22px; height: 22px; display: inline-flex; align-items: center; justify-content: center; opacity: 1; }
+.nav a .ico .emo { width: 20px; height: 20px; transition: transform .15s; }
+.nav a:hover .ico .emo, .nav a.active .ico .emo { transform: scale(1.12) rotate(-4deg); }
+.md .emo, .sw-bubble .emo { margin: 0 1px; }
+.sw-chip span .emo { width: 16px; height: 16px; }
+.sw-emo-grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; padding: 8px 10px; margin: 0 12px 6px; background: #fff; border: 1px solid #e9d5ff; border-radius: 14px; box-shadow: 0 8px 24px rgba(124, 58, 237, .12); }
+.sw-emo-grid button { border: 0; background: transparent; border-radius: 9px; padding: 4px; cursor: pointer; line-height: 0; transition: background .12s, transform .12s; }
+.sw-emo-grid button:hover { background: #f3e8ff; transform: scale(1.15); }
+.sw-emo-grid[hidden] { display: none; }
