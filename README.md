@@ -8,10 +8,10 @@ El sistema operativo del despacho: todo lo que vive un asunto legal en un solo l
 
 > Proyecto para el **Legal AI Hackathon by Lawgic** (Guadalajara, 11 de diciembre de 2026).
 
-**▶ Pruébalo en línea:** **https://denver-legalai.github.io/denver/?demo** (modo demo con datos ficticios, se abre directo en el navegador; también se instala como app en escritorio o celular).
+**▶ App en línea: https://denver-legalai.github.io/denver/** (se abre en el navegador y también se instala como app en escritorio o celular).
 
-- **Demo:** https://denver-legalai.github.io/denver/?demo · abogado `abogado@demo.mx`, PIN `2026` · cliente: folio `NL-2026-001`, código `482915`.
-- **Despacho real (nube):** https://denver-legalai.github.io/denver/ · entra con Google o con el usuario y contraseña que da el despacho.
+- **Despacho real (nube):** abogados y clientes entran con Google o con el usuario y contraseña que da el despacho.
+- **Sin cuenta:** en esa misma pantalla, el botón **«Probar DENVER sin cuenta»** abre la demo con datos ficticios (o directo: https://denver-legalai.github.io/denver/?demo). Abogado `abogado@demo.mx`, PIN `2026` · cliente: folio `NL-2026-001`, código `482915`.
 
 **El problema.** En un despacho mexicano la información de cada asunto vive repartida en correos, WhatsApp, carpetas, la cabeza del abogado y una agenda de papel. De ahí salen tres dolores diarios:
 

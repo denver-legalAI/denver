@@ -177,6 +177,7 @@ function loginNubeView() {
           <button class="btn primary lg">Entrar</button>
           <div class="demo-hint">Tu despacho te da tu usuario y contraseña. Si eres cliente, verás solo la información de tu asunto que el despacho comparte contigo.</div>
         </form>
+        <a class="btn lg demo-link" href="?demo" style="width:100%;margin-top:14px;justify-content:center">✦ Probar DENVER sin cuenta (demo con datos ficticios)</a>
       </div>
     </section>
   </div>`;
