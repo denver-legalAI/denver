@@ -1,0 +1,37 @@
+rules_version = '2';
+// Reglas de seguridad de DENVER. Sustituye CORREO_DEL_ADMINISTRADOR por el correo de Google de quien administra el despacho.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function correo() { return request.auth.token.email.lower(); }
+    function esDueno() { return request.auth != null && request.auth.token.email_verified == true && correo() == 'CORREO_DEL_ADMINISTRADOR'; }
+    function accesoRef() { return /databases/$(database)/documents/accesos/$(correo()); }
+    // Cuentas de Google: correo verificado. Cuentas de usuario: el acceso guarda su uid.
+    function tieneAcceso() {
+      return request.auth != null && request.auth.token.email != null && exists(accesoRef())
+        && (request.auth.token.email_verified == true || get(accesoRef()).data.uid == request.auth.uid);
+    }
+    function esAbogado() { return esDueno() || (tieneAcceso() && get(accesoRef()).data.rol == 'abogado'); }
+    function esClienteDe(id) { return tieneAcceso() && get(accesoRef()).data.rol == 'cliente' && get(accesoRef()).data.asuntoId == id; }
+
+    match /accesos/{email} {
+      allow read: if esAbogado() || (request.auth != null && email == correo()
+        && (request.auth.token.email_verified == true || resource.data.uid == request.auth.uid));
+      allow write: if esAbogado();
+    }
+    match /despacho/{doc} { allow read, write: if esAbogado(); }
+    match /asuntos/{id} { allow read, write: if esAbogado(); }
+    match /privado/{doc} { allow read, write: if esAbogado(); }
+    match /portal/{id} {
+      allow read: if esAbogado() || esClienteDe(id);
+      allow write: if esAbogado();
+      match /entradas/{e} {
+        allow read: if esAbogado() || esClienteDe(id);
+        allow create: if esClienteDe(id)
+          && request.resource.data.keys().hasOnly(['tipo', 'campo', 'json', 'id', 'estado', 'fecha', 'por'])
+          && request.resource.data.tipo in ['item', 'cotizacion', 'check'];
+        allow delete: if esAbogado();
+      }
+    }
+    match /{path=**}/entradas/{e} { allow read, delete: if esAbogado(); }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "DENVER Legal AI",
+  "short_name": "DENVER",
+  "description": "You can see everything. Miss nothing. Expedientes, términos, portal del cliente e IA para despachos jurídicos.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#7c3aed",
+  "lang": "es-MX",
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/logo.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

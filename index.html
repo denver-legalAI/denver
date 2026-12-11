@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DENVER Legal AI · You can see everything. Miss nothing.</title>
+  <meta name="description" content="DENVER Legal AI · You can see everything. Miss nothing. Núcleo para despachos: recepción de asuntos, expediente vivo con IA, términos, redacción, jurisprudencia y portal del cliente." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/app.css" />
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+  <meta name="theme-color" content="#7c3aed" />
+</head>
+<body>
+  <div id="root"><div class="boot">Cargando DENVER…</div></div>
+  <div id="toasts"></div>
+  <div id="modal-root"></div>
+  <div id="swift-root"></div>
+  <script type="module" src="js/main.js"></script>
+  <script>if ('serviceWorker' in navigator && location.protocol !== 'file:') addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));</script>
+</body>
+</html>
