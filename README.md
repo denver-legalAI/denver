@@ -8,6 +8,11 @@ El sistema operativo del despacho: todo lo que vive un asunto legal en un solo l
 
 > Proyecto para el **Legal AI Hackathon by Lawgic** (Guadalajara, 11 de diciembre de 2026).
 
+**▶ Pruébalo en línea:** **https://denver-legalai.github.io/denver/?demo** (modo demo con datos ficticios, se abre directo en el navegador; también se instala como app en escritorio o celular).
+
+- **Demo:** https://denver-legalai.github.io/denver/?demo · abogado `abogado@demo.mx`, PIN `2026` · cliente: folio `NL-2026-001`, código `482915`.
+- **Despacho real (nube):** https://denver-legalai.github.io/denver/ · entra con Google o con el usuario y contraseña que da el despacho.
+
 **El problema.** En un despacho mexicano la información de cada asunto vive repartida en correos, WhatsApp, carpetas, la cabeza del abogado y una agenda de papel. De ahí salen tres dolores diarios:
 
 1. **Términos que se escapan.** Computar días hábiles con inhábiles, vacaciones judiciales y "surte efectos" se hace a mano, y un término vencido es responsabilidad profesional.
@@ -65,12 +70,13 @@ El sistema operativo del despacho: todo lo que vive un asunto legal en un solo l
 Es una app web estática, sin backend ni instalación.
 
 ```bash
-cd nucleo-legal
+git clone https://github.com/denver-legalAI/denver.git
+cd denver
 python3 -m http.server 8765
-# abre http://localhost:8765
+# abre http://localhost:8765/?demo
 ```
 
-O usa la versión publicada en GitHub Pages.
+O usa la versión publicada: **https://denver-legalai.github.io/denver/?demo**
 
 1. Entra como **abogado**: `abogado@demo.mx`, PIN `2026`.
 2. En **⚙ Ajustes** pega tu API key de Claude (console.anthropic.com → API Keys). Se guarda **solo en tu navegador** y se envía directo a `api.anthropic.com`.

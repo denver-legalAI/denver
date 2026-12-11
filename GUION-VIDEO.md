@@ -1,6 +1,7 @@
 # Guion del video: DENVER (máximo 3:00)
 
 **Antes de grabar**
+- App en línea: **https://denver-legalai.github.io/denver/** (agrega `?demo` para los datos ficticios de demostración). Repositorio: https://github.com/denver-legalAI/denver
 - Abre la app en pantalla completa, con zoom del navegador al 90 %.
 - Ten la sesión de abogado iniciada (de preferencia con **Continuar con Google**), la API key configurada y Google conectado.
 - Haz la recepción de asunto **una vez antes** y graba ese resultado: la IA tarda entre 1 y 2 minutos, y en el video ese tramo se corta o se acelera ("unos segundos después…").
